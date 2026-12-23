@@ -945,7 +945,11 @@ async function handleDeleteTrend(req: Request, id: string) {
 async function route(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const method = req.method.toUpperCase();
-  const rel = url.pathname.replace(/^\/functions\/v1\/api/, "").replace(/\/+$/, "");
+  // Il runtime può esporre il path come /functions/v1/api/..., /api/... oppure /...
+  const rel = url.pathname
+    .replace(/^\/functions\/v1\/api/, "")
+    .replace(/^\/api(?=\/|$)/, "")
+    .replace(/\/+$/, "");
   const segments = rel.split("/").filter(Boolean);
 
   if (method === "GET" && (segments.length === 0 || (segments.length === 1 && segments[0] === "health"))) {
