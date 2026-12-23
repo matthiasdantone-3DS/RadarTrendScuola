@@ -1,0 +1,54 @@
+name: Import Radar site files
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/import-site.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download and verify files
+        run: |
+          set -euo pipefail
+          mkdir -p supabase
+          curl -fsSL --retry 4 --retry-delay 4 "https://dpaste.com/5WCMXB3WQ.txt" -o index.html
+          sleep 2
+          curl -fsSL --retry 4 --retry-delay 4 "https://dpaste.com/8AK8VQPEB.txt" -o styles.css
+          sleep 2
+          curl -fsSL --retry 4 --retry-delay 4 "https://dpaste.com/C4T2MMFR2.txt" -o app.js
+          sleep 2
+          curl -fsSL --retry 4 --retry-delay 4 "https://dpaste.com/3B6FC89RS.txt" -o README.md
+          sleep 2
+          curl -fsSL --retry 4 --retry-delay 4 "https://dpaste.com/BUDQ9NPAC.txt" -o supabase/schema.sql
+          sha256sum -c <<'SUMS'
+          4e00536f9a0024e01379a2004d0f4d2ecc7ace3332361e2ea4ab488b79d92b11  index.html
+          6f36e7a5c6abff3431354205acf135ebb018470b88a780439b0bb9125160bf01  styles.css
+          994e78efeb2f251c728b488950a618e0caf73482702e268fd72b591465a2df2f  app.js
+          0e551139ee8599721e3ab781020a9e575ef4f5f138ac4343f95ddd976c3c8658  README.md
+          6a5eb5cd310401a63a25c41fbebe79f2772254a96d97297358e1b4eeb253af16  supabase/schema.sql
+          SUMS
+          node --check app.js
+          wc -c index.html styles.css app.js README.md supabase/schema.sql
+
+      - name: Commit files and remove this workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html styles.css app.js README.md supabase/schema.sql
+          git rm --quiet .github/workflows/import-site.yml
+          git commit -m "feat: add complete Radar web app"
+          git push origin HEAD:main
