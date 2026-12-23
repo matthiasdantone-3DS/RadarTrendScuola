@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Radar · I trend del Buonarroti</title>
+  <meta name="description" content="Radar mostra in modo anonimo i trend e i segnali degli studenti dell'Istituto Tecnico Buonarroti di Trento. Conferma quelli che riconosci, dubita degli altri.">
+  <meta name="theme-color" content="#f4efe3">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://lmsjufsxtmkvdcgqxptn.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta property="og:title" content="Radar · I trend del Buonarroti">
+  <meta property="og:description" content="Cosa significa l'elastico nero al polso? Scopri i segnali del Buonarroti, in modo anonimo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#radar">Vai al radar</a>
+
+  <div class="topline">
+    <div class="container topline__inner">
+      <span>Osservatorio studentesco · Istituto Tecnico Buonarroti, Trento</span>
+      <span>Progetto indipendente, non ufficiale</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Radar, torna all'inizio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="22" fill="#121212"/><circle cx="24" cy="24" r="15" fill="none" stroke="#d7ff3f" stroke-width="2" opacity=".5"/><circle cx="24" cy="24" r="8.5" fill="none" stroke="#d7ff3f" stroke-width="2" opacity=".85"/><path d="M24 24 40 12" stroke="#d7ff3f" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3.4" fill="#d7ff3f"/><circle cx="37" cy="28" r="2.4" fill="#ff6b4a"/></svg>
+        </span>
+        <span class="brand__text"><strong>radar</strong><small>trend del Buonarroti</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="#radar">Osservatorio</a>
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#regole">Regole</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn btn--ghost btn--sm" id="login-btn" type="button" data-open="auth" data-auth="out">Accedi</button>
+        <button class="profile-chip" id="profile-btn" type="button" data-open="account" data-auth="in" aria-label="Apri il tuo profilo" hidden>
+          <span class="profile-chip__icon" aria-hidden="true"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+          <span>Profilo</span>
+        </button>
+        <button class="btn btn--dark btn--sm" type="button" data-open="publish"><span aria-hidden="true">+</span> Pubblica</button>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Apri il menu">
+        <svg class="icon icon--menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon--close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navigazione mobile" hidden>
+      <a href="#radar">Osservatorio <span aria-hidden="true">↘</span></a>
+      <a href="#come-funziona">Come funziona <span aria-hidden="true">↘</span></a>
+      <a href="#regole">Regole <span aria-hidden="true">↘</span></a>
+      <div class="mobile-nav__actions">
+        <button class="btn btn--dark" type="button" data-open="publish">+ Pubblica un trend</button>
+        <button class="btn btn--paper" type="button" data-open="auth" data-auth="out">Accedi</button>
+        <button class="btn btn--paper" type="button" data-open="account" data-auth="in" hidden>Il tuo profilo</button>
+        <button class="btn btn--ghost" type="button" data-action="logout" data-auth="in" hidden>Esci</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Dentro il Buonarroti · aggiornato dal basso</p>
+          <h1 id="hero-title">Cosa significa quell'<span class="mark">elastico nero</span> al polso?</h1>
+          <p class="hero__lead">Forse niente di ufficiale. Forse un promemoria, un accessorio, una promessa. Su Radar gli studenti del Buonarroti raccontano i segnali che si vedono in corridoio e votano quelli che riconoscono. Senza nomi. Senza classi. Solo indizi.</p>
+          <div class="hero__actions">
+            <a class="btn btn--dark btn--lg" href="#radar">Esplora il radar <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            <button class="btn btn--paper btn--lg" type="button" data-open="publish">Racconta un trend</button>
+          </div>
+          <ul class="hero__trust" aria-label="Garanzie di Radar">
+            <li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.3 4.3L19 7.2"/></svg> Anonimo per davvero</li>
+            <li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.3 4.3L19 7.2"/></svg> Un voto a testa</li>
+            <li><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.3 4.3L19 7.2"/></svg> Fatto da studenti</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero-sticker hero-sticker--1" aria-hidden="true">ZERO NOMI</div>
+          <div class="hero-sticker hero-sticker--2" aria-hidden="true">100% STUDENTI</div>
+          <div class="radar-board" aria-hidden="true">
+            <div class="radar-board__top"><span>Segnale 001</span><span class="radar-board__live">Live</span></div>
+            <div class="radar">
+              <span class="radar__ring radar__ring--1"></span>
+              <span class="radar__ring radar__ring--2"></span>
+              <span class="radar__ring radar__ring--3"></span>
+              <span class="radar__sweep"></span>
+              <span class="radar__blip radar__blip--1"></span>
+              <span class="radar__blip radar__blip--2"></span>
+              <span class="radar__blip radar__blip--3"></span>
+              <span class="radar__center">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 12 18 6.5"/></svg>
+              </span>
+              <span class="radar__label radar__label--1">elastico nero</span>
+              <span class="radar__label radar__label--2">osservato in tutta la scuola</span>
+            </div>
+            <div class="radar-board__foot"><span>Radar aperto · voci anonime</span><span>•••</span></div>
+          </div>
+
+          <article class="hero-note">
+            <span class="hero-note__pin" aria-hidden="true">?</span>
+            <p class="hero-note__kicker">La risposta breve</p>
+            <h2>Elastico nero al polso</h2>
+            <p>Non c'è un codice ufficiale. Per alcuni è un accessorio, per altri un promemoria. Il significato vero lo decide chi lo porta.</p>
+            <a href="#radar" class="text-link">Guarda cosa dice il radar <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="I numeri del radar">
+      <div class="container stats-grid">
+        <div class="stat"><span class="stat__num" id="stat-trends">—</span><span class="stat__label">Trend pubblicati</span></div>
+        <div class="stat"><span class="stat__num" id="stat-votes">—</span><span class="stat__label">Voti espressi</span></div>
+        <div class="stat"><span class="stat__num" id="stat-students">—</span><span class="stat__label">Studenti sul radar</span></div>
+        <div class="stat"><span class="stat__num" id="stat-examples">—</span><span class="stat__label">Esempi per partire</span></div>
+      </div>
+    </section>
+
+    <section class="radar-section" id="radar" aria-labelledby="radar-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01 — Osservatorio</p>
+            <h2 id="radar-heading">Il radar del Buonarroti</h2>
+          </div>
+          <p class="section-lead">Cerca un segno. Conferma se lo hai visto anche tu. Dubita se non ti torna. Il radar cambia con i voti di tutti.</p>
+        </div>
+
+        <div class="toolbar">
+          <label class="search" for="search-input">
+            <svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sr-only">Cerca un trend</span>
+            <input id="search-input" type="search" placeholder="Cerca un segno o un gesto…" autocomplete="off" maxlength="100" enterkeyhint="search">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <label class="sort" for="sort-select">
+            <span>Ordina</span>
+            <span class="select-wrap">
+              <select id="sort-select">
+                <option value="trending">Di tendenza</option>
+                <option value="recent">Più recenti</option>
+                <option value="confirmed">Più confermati</option>
+                <option value="discussed">Più discussi</option>
+              </select>
+              <svg class="icon select-wrap__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </label>
+        </div>
+
+        <div class="chips" id="category-chips" role="group" aria-label="Filtra per categoria">
+          <button class="chip is-active" type="button" data-category="" aria-pressed="true">Tutti</button>
+          <button class="chip" type="button" data-category="oggetti" aria-pressed="false"><span class="dot dot--oggetti" aria-hidden="true"></span>Oggetti</button>
+          <button class="chip" type="button" data-category="look" aria-pressed="false"><span class="dot dot--look" aria-hidden="true"></span>Look</button>
+          <button class="chip" type="button" data-category="gesti" aria-pressed="false"><span class="dot dot--gesti" aria-hidden="true"></span>Gesti</button>
+          <button class="chip" type="button" data-category="social" aria-pressed="false"><span class="dot dot--social" aria-hidden="true"></span>Social</button>
+          <button class="chip" type="button" data-category="musica" aria-pressed="false"><span class="dot dot--musica" aria-hidden="true"></span>Musica</button>
+          <button class="chip" type="button" data-category="sport" aria-pressed="false"><span class="dot dot--sport" aria-hidden="true"></span>Sport</button>
+          <button class="chip" type="button" data-category="altro" aria-pressed="false"><span class="dot dot--altro" aria-hidden="true"></span>Altro</button>
+        </div>
+
+        <div class="feed-meta">
+          <p class="feed-status" id="feed-status" role="status" aria-live="polite">Sto accendendo il radar…</p>
+          <button class="refresh-btn" id="refresh-btn" type="button">
+            <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.7-3M4 5v4h4M4 13a8 8 0 0 0 14.7 3M20 19v-4h-4"/></svg>
+            Aggiorna
+          </button>
+        </div>
+
+        <div class="alert alert--error feed-error" id="feed-error" role="alert" hidden>
+          <span id="feed-error-text">Non riusciamo a contattare il radar.</span>
+          <button class="btn btn--sm btn--paper" id="retry-btn" type="button">Riprova</button>
+        </div>
+
+        <div id="featured-wrap" aria-live="polite"></div>
+        <div id="trends-grid" class="trends-grid"></div>
+        <div id="empty-state" class="empty" hidden></div>
+      </div>
+    </section>
+
+    <section class="how" id="come-funziona" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">02 — Come funziona</p>
+            <h2 id="how-heading">Dal corridoio al radar, in tre mosse.</h2>
+          </div>
+          <p class="section-lead">Radar non decide cosa è vero. Raccoglie quello che la scuola riconosce, e lascia visibili anche i dubbi.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <span class="step__icon" aria-hidden="true"><svg class="icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h3>Osserva</h3>
+            <p>Vedi un gesto, un oggetto o una frase che si ripete? Cerca se è già sul radar. Se non c'è, puoi raccontarlo tu.</p>
+          </article>
+          <article class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <span class="step__icon" aria-hidden="true"><svg class="icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 7.2"/></svg></span>
+            <h3>Conferma o dubita</h3>
+            <p>Un clic per dire «l'ho visto anche io» oppure «non torna». Ogni account conta una volta per trend, e l'autore non vota il proprio.</p>
+          </article>
+          <article class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <span class="step__icon" aria-hidden="true"><svg class="icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg></span>
+            <h3>Leggi le voci</h3>
+            <p>La percentuale di conferme dice quanto un segno è riconosciuto. I dubbi restano visibili e fanno parte del quadro.</p>
+          </article>
+        </div>
+
+        <div class="privacy-card">
+          <span class="privacy-card__icon" aria-hidden="true"><svg class="icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div>
+            <h3>Anonimo per davvero.</h3>
+            <p>Per pubblicare serve un account, ma l'email non compare mai accanto a un trend o a un voto. Le password sono protette con Argon2id e un sale casuale. Nessuna chiave segreta viaggia nel browser.</p>
+          </div>
+          <span class="privacy-card__stamp" aria-hidden="true">ZERO NOMI<br>NEI CORRIDOI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules-section" id="regole" aria-labelledby="rules-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">03 — Patto di convivenza</p>
+            <h2 id="rules-heading">Le regole del radar</h2>
+          </div>
+          <p class="section-lead">Poche e semplici. Servono a tenere il radar un posto sicuro per tutti.</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-card__num" aria-hidden="true">A</span>
+            <h3>Niente nomi</h3>
+            <p>Non scrivere nomi, cognomi, classi o fatti riconoscibili. Parla del segno, non delle persone.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-card__num" aria-hidden="true">B</span>
+            <h3>Niente insulti</h3>
+            <p>Si può dubitare di un trend. Non si attacca chi lo porta o chi lo racconta.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-card__num" aria-hidden="true">C</span>
+            <h3>Un voto a testa</h3>
+            <p>Puoi cambiare idea, ma ogni account conta una volta sola. L'autore non vota il proprio trend.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-card__num" aria-hidden="true">D</span>
+            <h3>Segnala e aiuta</h3>
+            <p>Spam, offese o dati personali? Segnala. Dopo 3 segnalazioni il trend esce dal radar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div class="container cta-band__inner">
+        <div>
+          <p class="section-kicker">Il prossimo segnale</p>
+          <h2 id="cta-heading">Hai visto qualcosa che si ripete?</h2>
+          <p>Raccontalo in mezzo minuto. Ci penserà la scuola a dirti se l'ha visto anche lei.</p>
+        </div>
+        <button class="btn btn--lg" type="button" data-open="publish">Pubblica in anonimo <svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#top" aria-label="Radar, torna all'inizio">
+            <span class="footer__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="36" height="36"><circle cx="24" cy="24" r="22" fill="#121212"/><circle cx="24" cy="24" r="15" fill="none" stroke="#d7ff3f" stroke-width="2" opacity=".5"/><circle cx="24" cy="24" r="8.5" fill="none" stroke="#d7ff3f" stroke-width="2" opacity=".85"/><path d="M24 24 40 12" stroke="#d7ff3f" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3.4" fill="#d7ff3f"/><circle cx="37" cy="28" r="2.4" fill="#ff6b4a"/></svg>
+            </span>
+            <span class="brand__text"><strong>radar</strong><small>trend del Buonarroti</small></span>
+          </a>
+          <p>I segnali che si vedono tra i corridoi del Buonarroti, raccontati da chi li vive. Nessun nome, nessuna classe, solo quello che la scuola riconosce.</p>
+        </div>
+        <div class="footer__cols">
+          <div class="footer__col">
+            <h4>Esplora</h4>
+            <a href="#radar">Osservatorio</a>
+            <a href="#come-funziona">Come funziona</a>
+            <a href="#regole">Le regole del radar</a>
+          </div>
+          <div class="footer__col">
+            <h4>Progetto</h4>
+            <a href="https://github.com/MatthiasDantone-3DS/RadarTrendScuola" target="_blank" rel="noopener noreferrer" data-repo-link>Codice su GitHub ↗</a>
+            <span>API: Supabase Edge Functions</span>
+            <span>Password: Argon2id</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>Radar è un progetto studentesco indipendente. Non è un sito ufficiale dell'Istituto Tecnico Buonarroti di Trento.</p>
+        <p>© <span id="year">2026</span> Radar · Nessun cookie pubblicitario · Solo un token tecnico locale per restare collegato.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="auth-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--sm" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal__close" type="button" data-close-modal aria-label="Chiudi"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="auth-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="22" fill="#121212"/><circle cx="24" cy="24" r="15" fill="none" stroke="#d7ff3f" stroke-width="2" opacity=".5"/><circle cx="24" cy="24" r="8.5" fill="none" stroke="#d7ff3f" stroke-width="2" opacity=".85"/><path d="M24 24 40 12" stroke="#d7ff3f" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3.4" fill="#d7ff3f"/><circle cx="37" cy="28" r="2.4" fill="#ff6b4a"/></svg>
+        <strong>radar</strong>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Accesso o nuovo account">
+        <button class="auth-tab" id="auth-tab-login" type="button" role="tab" aria-selected="true" aria-controls="auth-form" data-auth-mode="login">Accedi</button>
+        <button class="auth-tab" id="auth-tab-signup" type="button" role="tab" aria-selected="false" aria-controls="auth-form" data-auth-mode="signup">Crea account</button>
+      </div>
+
+      <h2 id="auth-title">Bentornato sul radar</h2>
+      <p class="modal__lead" id="auth-subtitle">Accedi per votare e pubblicare. Il tuo nome non apparirà mai.</p>
+
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="nome@esempio.it">
+        </div>
+        <div class="field">
+          <div class="field__row"><label for="auth-password">Password</label><span class="field__meta">Solo per te</span></div>
+          <div class="password-wrap">
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Almeno 8 caratteri">
+            <button class="password-toggle" id="password-toggle" type="button" aria-label="Mostra password" aria-pressed="false">
+              <svg class="icon icon--eye" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icon icon--eye-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 6.1A10.7 10.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17.3 17.3 0 0 1-3.2 4M6.5 7.7A17.5 17.5 0 0 0 2.5 12S6 18 12 18c1.1 0 2.1-.2 3-.5M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+          <p class="field__hint" id="password-hint" hidden>Almeno 8 caratteri, con una lettera e un numero.</p>
+        </div>
+        <div class="alert alert--error form-alert" id="auth-error" role="alert" hidden></div>
+        <button class="btn btn--blue btn--lg btn--full" id="auth-submit" type="submit">Accedi</button>
+      </form>
+
+      <p class="auth-note">
+        <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Password protetta con Argon2id e sale casuale. Non inviamo email di conferma e non mostriamo la tua email agli altri studenti.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal" id="publish-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--lg" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+      <button class="modal__close" type="button" data-close-modal aria-label="Chiudi"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="modal__head">
+        <p class="modal__kicker">Nuovo segnale</p>
+        <h2 id="publish-title">Cosa hai notato?</h2>
+        <p>Descrivilo come lo racconteresti a un compagno. Nessun nome, nessuna classe: parla solo del segno.</p>
+      </div>
+
+      <form id="publish-form" novalidate>
+        <div class="field">
+          <div class="field__row"><label for="trend-title">Titolo</label><span class="counter" id="title-counter">0/80</span></div>
+          <input id="trend-title" name="title" type="text" required minlength="4" maxlength="80" placeholder="Es. Elastico nero al polso" autocomplete="off">
+          <p class="field__hint">In poche parole, come lo chiamano tutti.</p>
+        </div>
+
+        <fieldset class="field field--fieldset">
+          <legend class="field__legend">Categoria</legend>
+          <div class="cat-grid" id="category-options">
+            <label class="cat-option cat--oggetti"><input type="radio" name="category" value="oggetti"><span class="cat-option__face"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>Oggetti</span></label>
+            <label class="cat-option cat--look"><input type="radio" name="category" value="look"><span class="cat-option__face"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-5 3 2.5 4L8 9.5V20h8V9.5L18.5 11 21 7l-5-3a4 4 0 0 1-8 0Z"/></svg>Look</span></label>
+            <label class="cat-option cat--gesti"><input type="radio" name="category" value="gesti"><span class="cat-option__face"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8a1.5 1.5 0 0 1 3 0v6c0 4-2.8 7-7 7h-1c-3 0-5-1.5-6.5-4L3 13.5a1.6 1.6 0 0 1 2.7-1.7L7 13"/></svg>Gesti</span></label>
+            <label class="cat-option cat--social"><input type="radio" name="category" value="social"><span class="cat-option__face"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Social</span></label>
+            <label class="cat-option cat--musica"><input type="radio" name="category" value="musica"><span class="cat-option__face"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>Musica</span></label>
+            <label class="cat-option cat--sport"><input type="radio" name="category" value="sport"><span class="cat-option__face"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 2.5 4.5 5.5 4.5 9S15 18.5 12 21M12 3C9 5.5 7.5 8.5 7.5 12S9 18.5 12 21M3.5 10.5c3 1 5.7 1 8.5 0s5.5-1 8.5 0M3.5 13.5c3-1 5.7-1 8.5 0s5.5 1 8.5 0"/></svg>Sport</span></label>
+            <label class="cat-option cat--altro"><input type="radio" name="category" value="altro"><span class="cat-option__face"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>Altro</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <div class="field__row"><label for="trend-meaning">Che cosa significa?</label><span class="counter" id="meaning-counter">0/600</span></div>
+          <textarea id="trend-meaning" name="meaning" rows="4" required minlength="15" maxlength="600" placeholder="Spiega il senso del segno. Se non c'è una regola, dillo: è un'informazione utile anche quella."></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field__row"><label for="trend-signals">Come si riconosce?</label><span class="counter">max 3</span></div>
+          <textarea id="trend-signals" name="signals" rows="3" placeholder="Uno per riga, facoltativo. Es. Elastico sottile, spesso doppio"></textarea>
+          <p class="field__hint">Fino a 3 indizi, uno per riga. Ognuno può avere al massimo 60 caratteri.</p>
+        </div>
+
+        <div class="field">
+          <label for="trend-zone">Dove si vede?</label>
+          <span class="select-wrap select-wrap--field">
+            <select id="trend-zone" name="zone" required>
+              <option value="tutti">Tutti gli spazi</option>
+              <option value="aule">Aule</option>
+              <option value="corridoi">Corridoi</option>
+              <option value="cortile">Cortile</option>
+              <option value="bar">Bar</option>
+              <option value="ingresso">Ingresso</option>
+              <option value="fuori">Fuori scuola</option>
+              <option value="online">Online</option>
+            </select>
+            <svg class="icon select-wrap__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
+
+        <div class="privacy-strip">
+          <svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Pubblichi in anonimo: il tuo indirizzo email non viene mai mostrato. Nel tuo profilo resterà solo questo trend.</span>
+        </div>
+
+        <div class="alert alert--error form-alert" id="publish-error" role="alert" hidden></div>
+
+        <div class="modal__actions">
+          <button class="btn btn--paper" type="button" data-close-modal>Annulla</button>
+          <button class="btn btn--blue btn--lg" id="publish-submit" type="submit">Pubblica sul radar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="detail-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--md" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="modal__close" type="button" data-close-modal aria-label="Chiudi"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="account-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--md" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <button class="modal__close" type="button" data-close-modal aria-label="Chiudi"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="account-head">
+        <span class="account-avatar" aria-hidden="true"><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+        <div>
+          <p class="modal__kicker">Il tuo angolo segreto</p>
+          <h2 id="account-title">Profilo</h2>
+          <p class="account-email" id="account-email"></p>
+          <p class="account-since" id="account-since"></p>
+        </div>
+      </div>
+
+      <div class="account-stats">
+        <div class="account-stat"><strong id="account-trend-count">—</strong><span>Trend pubblicati</span></div>
+        <div class="account-stat"><strong id="account-vote-count">—</strong><span>Voti dati</span></div>
+      </div>
+
+      <div class="account-loading" id="account-loading"><span class="spinner" aria-hidden="true"></span> Apro il tuo angolo segreto…</div>
+
+      <div class="alert alert--error" id="account-error" role="alert" hidden>
+        <span id="account-error-text"></span>
+        <button class="btn btn--sm btn--paper" id="account-retry-btn" type="button">Riprova</button>
+      </div>
+
+      <div id="account-content" hidden>
+        <section class="account-section" aria-labelledby="my-trends-heading">
+          <h3 id="my-trends-heading">Le mie pubblicazioni</h3>
+          <div class="account-list" id="my-trends"></div>
+        </section>
+        <section class="account-section" aria-labelledby="my-votes-heading">
+          <h3 id="my-votes-heading">I miei voti</h3>
+          <div class="account-list" id="my-votes"></div>
+        </section>
+        <div class="account-actions">
+          <button class="btn btn--paper" id="account-logout-btn" type="button" data-action="logout"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg> Esci da questo dispositivo</button>
+        </div>
+        <details class="danger-zone" id="danger-zone">
+          <summary>Elimina account</summary>
+          <p>Questa azione cancella l'account, i trend pubblicati e i voti dati. Non si può annullare.</p>
+          <label for="delete-account-password">Conferma con la password</label>
+          <input id="delete-account-password" type="password" autocomplete="current-password" maxlength="128" placeholder="La tua password">
+          <div class="alert alert--error form-alert" id="delete-account-error" role="alert" hidden></div>
+          <button class="btn btn--danger" id="delete-account-btn" type="button">Elimina definitivamente</button>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="confirm-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel modal__panel--xs" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <span class="confirm-icon" aria-hidden="true">!</span>
+      <h2 id="confirm-title">Confermi?</h2>
+      <p id="confirm-text"></p>
+      <div class="alert alert--error form-alert" id="confirm-error" role="alert" hidden></div>
+      <div class="confirm-actions">
+        <button class="btn btn--paper" type="button" data-close-modal>Annulla</button>
+        <button class="btn btn--danger" id="confirm-ok" type="button">Conferma</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">Radar ha bisogno di JavaScript per mostrare i trend e caricare i voti. Attivalo e ricarica la pagina.</div>
+  </noscript>
+</body>
+</html>
