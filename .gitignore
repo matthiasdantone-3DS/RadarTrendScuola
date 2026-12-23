@@ -1,0 +1,7 @@
+# File locali e segreti: non pubblicare mai chiavi o password.
+.env
+.env.*
+*.local
+node_modules/
+.DS_Store
+Thumbs.db
